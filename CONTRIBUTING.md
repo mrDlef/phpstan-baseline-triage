@@ -16,4 +16,6 @@ composer cs      # apply the coding standard
   ../../../vendor/bin/phpstan analyse -c phpstan.neon --generate-baseline=phpstan-baseline.php
   ```
 
+For a suspected vulnerability, see [SECURITY.md](SECURITY.md) rather than opening an issue.
+
 Never commit a baseline from a private project: it exposes class names and paths.

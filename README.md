@@ -3,7 +3,7 @@
 Tells you what to fix first in a PHPStan baseline.
 
 It groups the errors by root cause, then ranks them by severity, number of occurrences and estimated effort.
-It only reads the baseline: PHPStan does not run and your code is not loaded.
+It only reads the baseline: PHPStan does not run and your code is not analysed.
 
 Here on the baseline of [zf1-future](https://github.com/Shardj/zf1-future):
 
@@ -47,7 +47,8 @@ vendor/bin/phpstan-baseline-triage [phpstan-baseline.neon]
 | `-c`, `--config`     | Scoring configuration, `phpstan-baseline-triage.neon` by default if it exists  |
 
 NEON and PHP baselines are supported, as well as baselines split over several files with `includes`.
-A PHP baseline is executed, as PHPStan does: do not run the tool on one you do not trust.
+PHP files are executed, as PHPStan does, including those a NEON baseline lists in its `includes`:
+do not run the tool on a baseline you do not trust. See [SECURITY.md](SECURITY.md).
 
 ## How the ranking works
 
