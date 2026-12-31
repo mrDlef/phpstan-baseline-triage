@@ -1,0 +1,138 @@
+# Built-in scores, from 1 to 5. An exact identifier wins over a pattern, then the first matching pattern wins.
+#
+# severity: 5 = fails at runtime if the error is real, 3 = broken type contract, 1 = cosmetic
+# effort:   5 = needs a redesign, 3 = needs to understand the callers, 1 = mechanical
+
+identifiers:
+    # Likely runtime failure: missing symbol, call on a non-object, wrong argument count
+    'class.notFound': {severity: 5, effort: 3}
+    'interface.notFound': {severity: 5, effort: 3}
+    'function.notFound': {severity: 5, effort: 2}
+    'constant.notFound': {severity: 5, effort: 2}
+    'classConstant.notFound': {severity: 5, effort: 2}
+    'staticMethod.notFound': {severity: 5, effort: 3}
+    'requireOnce.fileNotFound': {severity: 5, effort: 2}
+    'require.fileNotFound': {severity: 5, effort: 2}
+    'include.fileNotFound': {severity: 4, effort: 2}
+    'includeOnce.fileNotFound': {severity: 4, effort: 2}
+    'arguments.count': {severity: 4, effort: 2}
+    'method.nonObject': {severity: 4, effort: 3}
+    'staticMethod.nonObject': {severity: 4, effort: 3}
+    'callable.nonCallable': {severity: 5, effort: 3}
+    'new.noConstructor': {severity: 4, effort: 1}
+    'method.staticCall': {severity: 5, effort: 2}
+    'method.private': {severity: 5, effort: 2}
+    'method.protected': {severity: 5, effort: 2}
+    'property.private': {severity: 5, effort: 2}
+    'property.protected': {severity: 5, effort: 2}
+    'throws.notThrowable': {severity: 3, effort: 1}
+    'argument.sprintf': {severity: 4, effort: 1}
+    'regexp.pattern': {severity: 5, effort: 2}
+    'binaryOp.invalid': {severity: 4, effort: 3}
+    'assignOp.invalid': {severity: 4, effort: 3}
+    'unaryOp.invalid': {severity: 4, effort: 2}
+    'offsetAccess.nonOffsetAccessible': {severity: 4, effort: 3}
+    'foreach.nonIterable': {severity: 4, effort: 2}
+    'return.missing': {severity: 4, effort: 2}
+    'return.never': {severity: 4, effort: 3}
+    'throw.notThrowable': {severity: 5, effort: 2}
+    'array.duplicateKey': {severity: 4, effort: 1}
+
+    # Often a type declared too wide, sometimes a real bug
+    'method.notFound': {severity: 4, effort: 3}
+    'property.notFound': {severity: 3, effort: 2}
+    'staticProperty.notFound': {severity: 4, effort: 2}
+    'property.nonObject': {severity: 3, effort: 3}
+    'variable.undefined': {severity: 4, effort: 2}
+    'offsetAccess.notFound': {severity: 3, effort: 2}
+    'offsetAccess.invalidOffset': {severity: 3, effort: 2}
+    'offsetAccess.nonArray': {severity: 3, effort: 2}
+
+    # Broken type contract
+    'argument.type': {severity: 3, effort: 3}
+    'argument.*': {severity: 3, effort: 2}
+    'return.type': {severity: 3, effort: 3}
+    'return.empty': {severity: 3, effort: 2}
+    'return.void': {severity: 2, effort: 1}
+    'assign.propertyType': {severity: 3, effort: 3}
+    'property.defaultValue': {severity: 2, effort: 1}
+    'parameter.defaultValue': {severity: 2, effort: 1}
+    'parameterByRef.type': {severity: 3, effort: 3}
+    'offsetAssign.*': {severity: 3, effort: 3}
+    'method.childReturnType': {severity: 3, effort: 4}
+    'method.childParameterType': {severity: 3, effort: 4}
+    'method.void': {severity: 3, effort: 2}
+    'staticMethod.void': {severity: 3, effort: 2}
+    'function.void': {severity: 3, effort: 2}
+    'generator.*': {severity: 3, effort: 3}
+    'generics.*': {severity: 2, effort: 3}
+    'cast.*': {severity: 3, effort: 2}
+    '*.invalid': {severity: 3, effort: 2}
+    '*.nonString': {severity: 3, effort: 2}
+    'doctrine.*': {severity: 3, effort: 2}
+
+    # Condition that never varies: harmless, or the sign of a logic error
+    'function.impossibleType': {severity: 3, effort: 2}
+    'method.impossibleType': {severity: 3, effort: 2}
+    'staticMethod.impossibleType': {severity: 3, effort: 2}
+    '*.alreadyNarrowedType': {severity: 1, effort: 1}
+    '*.alwaysTrue': {severity: 2, effort: 2}
+    '*.alwaysFalse': {severity: 3, effort: 2}
+    '*.leftAlwaysTrue': {severity: 2, effort: 2}
+    '*.rightAlwaysTrue': {severity: 2, effort: 2}
+    '*.leftAlwaysFalse': {severity: 3, effort: 2}
+    '*.rightAlwaysFalse': {severity: 3, effort: 2}
+    'nullsafe.neverNull': {severity: 1, effort: 1}
+    'nullCoalesce.*': {severity: 1, effort: 1}
+    'isset.*': {severity: 1, effort: 1}
+    'empty.*': {severity: 1, effort: 1}
+    'catch.neverThrown': {severity: 2, effort: 2}
+    'catch.alreadyCaught': {severity: 2, effort: 1}
+    'unset.*': {severity: 2, effort: 1}
+    'foreach.emptyArray': {severity: 2, effort: 2}
+    'arrayFilter.*': {severity: 1, effort: 1}
+    'arrayValues.*': {severity: 1, effort: 1}
+
+    # Dead code
+    'deadCode.unreachable': {severity: 2, effort: 1}
+    '*.unused': {severity: 1, effort: 1}
+    '*.resultUnused': {severity: 2, effort: 1}
+    '*.unusedType': {severity: 1, effort: 1}
+    '*.tooWideBool': {severity: 1, effort: 1}
+    '*.unusedParameter': {severity: 1, effort: 2}
+    'property.onlyWritten': {severity: 1, effort: 1}
+    'property.onlyRead': {severity: 3, effort: 2}
+    'function.uselessReturnValue': {severity: 1, effort: 1}
+
+    # Documentation and missing types
+    'missingType.iterableValue': {severity: 1, effort: 2}
+    'missingType.generics': {severity: 1, effort: 2}
+    'missingType.*': {severity: 1, effort: 1}
+    'phpDoc.*': {severity: 1, effort: 1}
+    'varTag.*': {severity: 1, effort: 1}
+    '*.phpDocType': {severity: 2, effort: 1}
+    '*.unresolvableType': {severity: 2, effort: 2}
+    'parameter.notFound': {severity: 1, effort: 1}
+    'class.nameCase': {severity: 2, effort: 1}
+
+    # Upgrade blockers and conventions
+    '*.deprecated': {severity: 2, effort: 3}
+    '*.deprecated*': {severity: 2, effort: 3}
+    '*.extendsDeprecatedClass': {severity: 2, effort: 4}
+    '*.internal*': {severity: 2, effort: 3}
+    'new.static': {severity: 2, effort: 2}
+    'class.serializable': {severity: 2, effort: 2}
+    '*.notAllowed': {severity: 1, effort: 2}
+    'phpunit.*': {severity: 1, effort: 1}
+    'phpat.*': {severity: 2, effort: 4}
+
+# Multiplies the occurrences. Paths are relative to the baseline, `*` also matches `/`.
+paths:
+    'vendor/*': 0.1
+    '*/vendor/*': 0.1
+    'test/*': 0.3
+    'tests/*': 0.3
+    'Tests/*': 0.3
+    '*/test/*': 0.3
+    '*/tests/*': 0.3
+    '*/Tests/*': 0.3

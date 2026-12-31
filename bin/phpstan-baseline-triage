@@ -1,0 +1,34 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use MrDlef\BaselineTriage\Command\TriageCommand;
+use Symfony\Component\Console\Application;
+use Symfony\Component\Console\CommandLoader\FactoryCommandLoader;
+
+(static function (): void {
+    $candidates = [
+        $GLOBALS['_composer_autoload_path'] ?? null,
+        __DIR__ . '/../vendor/autoload.php',
+        __DIR__ . '/../../../autoload.php',
+    ];
+    foreach ($candidates as $autoload) {
+        if ($autoload !== null && is_file($autoload)) {
+            require_once $autoload;
+
+            return;
+        }
+    }
+    fwrite(STDERR, "Composer autoloader not found, run \"composer install\" first.\n");
+    exit(1);
+})();
+
+ini_set('memory_limit', '-1');
+
+$application = new Application('phpstan-baseline-triage');
+$application->setCommandLoader(new FactoryCommandLoader([
+    TriageCommand::NAME => static fn (): TriageCommand => new TriageCommand(),
+]));
+$application->setDefaultCommand(TriageCommand::NAME, true);
+$application->run();
