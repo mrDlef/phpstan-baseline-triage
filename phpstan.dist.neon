@@ -9,5 +9,7 @@ parameters:
     paths:
         - src
         - tests
+        # Listed as a file: a composer bin has no .php extension.
+        - bin/phpstan-baseline-triage
     excludePaths:
         - tests/Fixtures

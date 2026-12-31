@@ -14,7 +14,8 @@
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/phpstan": "^2.1.24",
         "phpstan/phpstan-strict-rules": "^2.0",
-        "phpunit/phpunit": "^10.5"
+        "phpunit/phpunit": "^10.5",
+        "rector/rector": "^2.9.8"
     },
     "autoload": {"psr-4": {"MrDlef\\BaselineTriage\\": "src/"}},
     "autoload-dev": {"psr-4": {"MrDlef\\BaselineTriage\\Tests\\": "tests/"}, "exclude-from-classmap": ["tests/Fixtures/"]},
@@ -24,7 +25,9 @@
         "phpstan": "phpstan analyse --memory-limit=512M",
         "cs": "php-cs-fixer fix",
         "cs-check": "php-cs-fixer fix --dry-run --diff",
-        "check": ["@cs-check", "@phpstan", "@test"]
+        "rector": "rector process",
+        "rector-check": "rector process --dry-run",
+        "check": ["@cs-check", "@rector-check", "@phpstan", "@test"]
     },
     "config": {"sort-packages": true}
 }

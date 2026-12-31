@@ -2,8 +2,9 @@
 
 ```bash
 composer install
-composer check   # coding standard, PHPStan, then PHPUnit
+composer check   # coding standard, Rector, PHPStan, then PHPUnit
 composer cs      # apply the coding standard
+composer rector  # apply the Rector rules
 ```
 
 - **Scores** live in `resources/defaults.neon`. When you change one, say in the pull request which real case it ranks better.

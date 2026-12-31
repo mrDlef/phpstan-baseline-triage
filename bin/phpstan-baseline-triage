@@ -14,7 +14,7 @@ use Symfony\Component\Console\CommandLoader\FactoryCommandLoader;
         __DIR__ . '/../../../autoload.php',
     ];
     foreach ($candidates as $autoload) {
-        if ($autoload !== null && is_file($autoload)) {
+        if (is_string($autoload) && is_file($autoload)) {
             require_once $autoload;
 
             return;

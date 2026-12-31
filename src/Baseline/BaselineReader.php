@@ -57,7 +57,7 @@ final class BaselineReader
         $items = is_array($parameters) ? ($parameters['ignoreErrors'] ?? []) : [];
         foreach (is_array($items) ? $items : [] as $item) {
             $entry = is_array($item) ? $this->entry($item, dirname($file), $root) : null;
-            if ($entry === null) {
+            if (!$entry instanceof Entry) {
                 ++$skipped;
             } else {
                 $entries[] = $entry;

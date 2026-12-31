@@ -41,11 +41,11 @@ final class BaselineReaderTest extends TestCase
 
     public function testMessageIsUnquoted(): void
     {
-        $entry = $this->read(self::FIXTURES . '/project/phpstan-baseline.neon')->entries[0];
+        $entry = $this->read(self::FIXTURES . '/project/phpstan-baseline.neon')->entries[5];
 
-        self::assertSame('Call to an undefined method Fixture\Shape::name().', $entry->message);
-        self::assertSame('method.notFound', $entry->identifier);
-        self::assertSame(2, $entry->count);
+        self::assertSame('Parameter #1 $string of function strlen expects string, int given.', $entry->message);
+        self::assertSame('argument.type', $entry->identifier);
+        self::assertSame(1, $entry->count);
         self::assertSame('src/Printer.php', $entry->path);
     }
 
