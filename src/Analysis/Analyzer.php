@@ -16,8 +16,7 @@ final class Analyzer
     public function __construct(
         private readonly Profile $profile,
         private readonly CauseResolver $resolver = new CauseResolver(),
-    ) {
-    }
+    ) {}
 
     public function analyze(
         Baseline $baseline,
@@ -49,11 +48,11 @@ final class Analyzer
         arsort($unscored);
 
         $rows = $this->rows($kept, $groupBy);
-        usort($rows, static fn (Row $a, Row $b): int => self::compare($a, $b, $sortBy));
+        usort($rows, static fn(Row $a, Row $b): int => self::compare($a, $b, $sortBy));
 
         return new Report(
             $rows,
-            array_sum(array_map(static fn (Entry $entry): int => $entry->count, $kept)),
+            array_sum(array_map(static fn(Entry $entry): int => $entry->count, $kept)),
             count($files),
             $excluded,
             $baseline->skipped,

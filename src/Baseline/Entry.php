@@ -11,6 +11,5 @@ final class Entry
         public readonly ?string $identifier,
         public readonly int $count,
         public readonly string $path,
-    ) {
-    }
+    ) {}
 }

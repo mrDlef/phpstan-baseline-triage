@@ -11,16 +11,15 @@ use MrDlef\BaselineTriage\Scoring\Score;
 final class Cause
 {
     /**
-     * @param non-empty-array<string, int> $files occurrences by path
-     * @param float $weighted occurrences multiplied by the weight of their path
+     * @param non-empty-array<string, int> $files    occurrences by path
+     * @param float                        $weighted occurrences multiplied by the weight of their path
      */
     public function __construct(
         public readonly CauseKey $key,
         public readonly Score $score,
         public readonly array $files,
         public readonly float $weighted,
-    ) {
-    }
+    ) {}
 
     public function occurrences(): int
     {

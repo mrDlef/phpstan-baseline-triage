@@ -11,6 +11,7 @@
         "symfony/console": "^6.4 || ^7.0 || ^8.0"
     },
     "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/phpstan": "^2.1.24",
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpunit/phpunit": "^10.5"
@@ -21,7 +22,9 @@
     "scripts": {
         "test": "phpunit",
         "phpstan": "phpstan analyse --memory-limit=512M",
-        "check": ["@phpstan", "@test"]
+        "cs": "php-cs-fixer fix",
+        "cs-check": "php-cs-fixer fix --dry-run --diff",
+        "check": ["@cs-check", "@phpstan", "@test"]
     },
     "config": {"sort-packages": true}
 }

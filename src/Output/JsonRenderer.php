@@ -23,7 +23,7 @@ final class JsonRenderer
                 'skipped' => $report->skipped,
                 'unscored' => (object) $report->unscored,
             ],
-            'rows' => array_map(static fn (Row $row): array => [
+            'rows' => array_map(static fn(Row $row): array => [
                 'label' => $row->label,
                 'identifiers' => $row->identifiers,
                 'fix' => $row->scope?->value,

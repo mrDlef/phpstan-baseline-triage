@@ -11,16 +11,15 @@ final class Profile
 {
     /**
      * @param array<string, Score> $identifiers by identifier or pattern, the first match wins
-     * @param array<string, float> $paths by pattern, the first match wins
-     * @param list<string> $exclude
+     * @param array<string, float> $paths       by pattern, the first match wins
+     * @param list<string>         $exclude
      */
     public function __construct(
         private readonly array $identifiers,
         private readonly array $paths,
         private readonly array $exclude,
         private readonly Score $fallback = new Score(3, 3, false),
-    ) {
-    }
+    ) {}
 
     public function score(string $identifier): Score
     {

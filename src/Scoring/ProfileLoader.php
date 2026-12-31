@@ -49,6 +49,7 @@ final class ProfileLoader
         if ($contents === false) {
             throw new TriageException(sprintf('Cannot read configuration "%s".', $file));
         }
+
         try {
             $data = Neon::decode($contents) ?? [];
         } catch (NeonException $e) {

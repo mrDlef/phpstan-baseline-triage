@@ -106,6 +106,6 @@ final class TriageCommand extends Command
      */
     private static function values(array $cases): string
     {
-        return implode(', ', array_map(static fn (\BackedEnum $case): string => (string) $case->value, $cases));
+        return implode(', ', array_map(static fn(\BackedEnum $case): string => (string) $case->value, $cases));
     }
 }

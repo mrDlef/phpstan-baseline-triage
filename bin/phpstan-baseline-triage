@@ -28,7 +28,7 @@ ini_set('memory_limit', '-1');
 
 $application = new Application('phpstan-baseline-triage');
 $application->setCommandLoader(new FactoryCommandLoader([
-    TriageCommand::NAME => static fn (): TriageCommand => new TriageCommand(),
+    TriageCommand::NAME => static fn(): TriageCommand => new TriageCommand(),
 ]));
 $application->setDefaultCommand(TriageCommand::NAME, true);
 $application->run();

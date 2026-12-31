@@ -10,8 +10,7 @@ final class CauseKey
         public readonly string $identifier,
         public readonly string $label,
         public readonly FixScope $scope,
-    ) {
-    }
+    ) {}
 
     public function id(): string
     {

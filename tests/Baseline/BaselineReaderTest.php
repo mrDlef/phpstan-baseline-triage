@@ -113,7 +113,7 @@ final class BaselineReaderTest extends TestCase
 
     private function readNeon(string ...$items): Baseline
     {
-        $lines = array_map(static fn (string $item): string => "\t\t" . $item . "\n", $items);
+        $lines = array_map(static fn(string $item): string => "\t\t" . $item . "\n", $items);
         file_put_contents($this->directory . '/main.neon', "parameters:\n\tignoreErrors:\n" . implode('', $lines));
 
         return $this->read($this->directory . '/main.neon');

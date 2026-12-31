@@ -54,7 +54,7 @@ final class AnalyzerTest extends TestCase
 
         self::assertSame(
             ['src/X.php' => 7, 'src/Y.php' => 6, 'tests/X.php' => 4],
-            array_column(array_map(static fn (Row $row): array => ['l' => $row->label, 'o' => $row->occurrences], $rows), 'o', 'l'),
+            array_column(array_map(static fn(Row $row): array => ['l' => $row->label, 'o' => $row->occurrences], $rows), 'o', 'l'),
         );
         self::assertSame(['method.notFound', 'if.alwaysTrue'], $rows[0]->identifiers);
         self::assertEqualsWithDelta((3 * 4 + 4 * 2) / 7, $rows[0]->severity, 0.001);
@@ -62,7 +62,7 @@ final class AnalyzerTest extends TestCase
 
     public function testSort(): void
     {
-        $labels = fn (SortBy $sort): array => array_column($this->analyzer()->analyze($this->baseline(), GroupBy::Identifier, $sort)->rows, 'label');
+        $labels = fn(SortBy $sort): array => array_column($this->analyzer()->analyze($this->baseline(), GroupBy::Identifier, $sort)->rows, 'label');
 
         self::assertSame(['method.notFound', 'acme.rule', 'if.alwaysTrue'], $labels(SortBy::Severity));
         self::assertSame(['method.notFound', 'if.alwaysTrue', 'acme.rule'], $labels(SortBy::Occurrences));

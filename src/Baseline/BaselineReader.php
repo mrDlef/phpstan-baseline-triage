@@ -29,7 +29,7 @@ final class BaselineReader
     }
 
     /**
-     * @param list<Entry> $entries
+     * @param list<Entry>         $entries
      * @param array<string, true> $seen
      */
     private function readFile(string $file, string $root, array &$entries, int &$skipped, array &$seen): void
@@ -71,12 +71,13 @@ final class BaselineReader
     private function load(string $file): array
     {
         if (strtolower(pathinfo($file, PATHINFO_EXTENSION)) === 'php') {
-            $data = (static fn (): mixed => require $file)();
+            $data = (static fn(): mixed => require $file)();
         } else {
             $contents = file_get_contents($file);
             if ($contents === false) {
                 throw new TriageException(sprintf('Cannot read "%s".', $file));
             }
+
             try {
                 $data = Neon::decode($contents) ?? [];
             } catch (NeonException $e) {

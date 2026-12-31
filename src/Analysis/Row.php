@@ -12,9 +12,9 @@ use MrDlef\BaselineTriage\Cause\FixScope;
 final class Row
 {
     /**
-     * @param list<string> $identifiers
-     * @param array<string, int> $files occurrences by path, highest first
-     * @param float $severity average over the occurrences, from 1 to 5
+     * @param list<string>       $identifiers
+     * @param array<string, int> $files       occurrences by path, highest first
+     * @param float              $severity    average over the occurrences, from 1 to 5
      */
     public function __construct(
         public readonly string $label,
@@ -25,6 +25,5 @@ final class Row
         public readonly float $effort,
         public readonly float $priority,
         public readonly ?FixScope $scope,
-    ) {
-    }
+    ) {}
 }

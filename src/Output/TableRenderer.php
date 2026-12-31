@@ -54,7 +54,7 @@ final class TableRenderer
         }
 
         if (count($rows) < count($report->rows)) {
-            $covered = array_sum(array_map(static fn (Row $row): int => $row->occurrences, $rows));
+            $covered = array_sum(array_map(static fn(Row $row): int => $row->occurrences, $rows));
             $output->writeln(sprintf(
                 'Showing %d of %d rows, covering %d errors (%d%%). Use --limit=0 to see them all.',
                 count($rows),

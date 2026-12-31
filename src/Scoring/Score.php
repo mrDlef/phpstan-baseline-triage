@@ -10,6 +10,5 @@ final class Score
         public readonly int $severity,
         public readonly int $effort,
         public readonly bool $known = true,
-    ) {
-    }
+    ) {}
 }
